@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vigilens Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}" />
+</head>
+<body style="background-color: rgb(149, 189, 202);">
+
+     <!-- Navbar Start -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <img src="{{ url_for('static', filename='logo1.png') }}" alt="Logo" width="150" height="50" class="d-inline-block align-text-top"/>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a style="font-family: 'Space Grotesk', sans-serif;" class="nav-link active" aria-current="page" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a style="font-family: 'Space Grotesk', sans-serif;" class="nav-link" href="#">Video</a>
+          </li>
+        <li class="nav-item">
+            <a style="font-family: 'Space Grotesk', sans-serif;" class="nav-link" href="#">Logs</a>
+        </li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn btn-outline-success" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+  <!-- Navbar End -->
+  <header  width="300" height="70">
+    <h1><img src="{{ url_for('static', filename='logo.png') }}" alt="Logo" width="300" height="70" class="d-inline-block align-text-top"/></h1>
+    <p style="font-family: 'Space Grotesk', sans-serif;" >Eyes that Think, Vision that Protects</p>
+  </header>
+
+  <main>
+    <!-- CAMERA SECTION -->
+    <section id="camera-section">
+      <h2 style="font-family: 'Poppins', sans-serif;" >Camera Feeds</h2>
+
+      <div id="camera-grid">
+        <!-- BACKEND CAMERA 1 -->
+        <div class="camera-box" id="cam1">
+          <img id="cam1-video" src="" />
+          <div class="cam-overlay">Camera 1 (test.mp4)</div>
+
+          <div class="video-controls">
+            <button id="play-cam1" onclick="toggleStartStopCam1(event, 'cam1-video', 'play-cam1')">
+              Start
+            </button>
+          </div>
+        </div>
+
+
+        <!-- BACKEND CAMERA 2 -->
+        <div class="camera-box" id="cam2">
+          <video id="cam2-video" autoplay muted loop src="{{ url_for('static', filename='assets/cam2.mp4') }}" playsinline></video>
+          <div style="font-family: 'Space Grotesk', sans-serif;" class="cam-overlay">Camera 2</div>
+          <div class="video-controls">
+            <button id="play-cam2" onclick="togglePlay(event, 'cam2-video','play-cam2')">⏸</button>
+            <button id="sound-cam2" onclick="toggleSound(event, 'cam2-video','sound-cam2')">🔇</button>
+          </div>
+        </div>
+
+        <!-- BACKEND CAMERA 3 -->
+        <div class="camera-box" id="cam3">
+          <video id="cam3-video" autoplay muted loop src="{{ url_for('static', filename='assets/cam3.mp4') }}" playsinline></video>
+          <div style="font-family: 'Space Grotesk', sans-serif;" class="cam-overlay">Camera 3</div>
+          <div class="video-controls">
+            <button id="play-cam3" onclick="togglePlay(event, 'cam3-video','play-cam3')">⏸</button>
+            <button id="sound-cam3" onclick="toggleSound(event, 'cam3-video','sound-cam3')">🔇</button>
+          </div>
+        </div>
+
+        <!-- WEBCAM CAMERA 4 -->
+        <div class="camera-box" id="cam4">
+          <img id="cam4-video" src="" />
+          <div class="cam-overlay">Camera 4</div>
+
+          <div class="video-controls">
+            <button id="play-cam4" onclick="toggleStartStop(event, 'cam4-video','play-cam4')">
+              Start
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD SECTION -->
+      <div id="map-section" style="width: 300px; height: 635px;">
+        <h3 style="font-family: 'Space Grotesk', sans-serif;">📍 Factory Layout</h3>
+        <div class="map-controls">
+          <label for="mapUpload" style="font-family: 'Space Grotesk', sans-serif;" >Upload factory plan:</label>
+          <input type="file" id="mapUpload" accept="image/*" />
+          <button style="font-family: 'Poppins', sans-serif;" id="editMapBtn">Edit Map</button>
+        </div>
+
+        <div id="map">
+          <img id="factoryMap" src="{{ url_for('static', filename='assets/sample-factory-map.png') }}" alt="Factory Layout" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- CONTEXT MENU -->
+  <div id="markerMenu" class="hidden">
+    <button style="font-family: 'Space Grotesk', sans-serif;" id="rotateMarker">🔄 Rotate</button>
+    <button style="font-family: 'Space Grotesk', sans-serif;" id="assignMarker">🎥 Assign to Camera</button>
+    <button style="font-family: 'Space Grotesk', sans-serif;" id="deleteMarker">🗑️ Delete</button>
+  </div>
+
+  <!-- ANGLE SLIDER -->
+  <div id="angleSliderContainer" class="hidden">
+    <label style="font-family: 'Space Grotesk', sans-serif;">Field of View:</label>
+    <input type="range" id="angleSlider" min="30" max="120" value="60">Made by Team VigiLens | KODICON 2025</p>
+  </footer>
+
+  <audio id="alertSound" src="{{ url_for('static', filename='assets/alert.mp3') }}" preload="auto"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{{ url_for('static', filename='script2.js') }}"></script>
+</body>
+ 
+</html>
